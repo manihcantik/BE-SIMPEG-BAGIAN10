@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenAkses\RoleController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenAkses\UserController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenAdmin\ManajemenAdminController;
+use App\Http\Controllers\Api\SuperAdmin\Reference\ReferenceController; 
 
 
 // admin
@@ -52,6 +53,24 @@ Route::middleware('auth:sanctum')->group(function () {
         ->group(function () {
 
             // ===================
+            // REFERENCE DATA (Read-Only)
+            // ===================
+            Route::prefix('reference')->group(function () {
+                Route::get('/roles', [ReferenceController::class, 'roles']);
+                Route::get('/agama', [ReferenceController::class, 'agama']);
+                Route::get('/pendidikan', [ReferenceController::class, 'pendidikan']);
+                Route::get('/status-kawin', [ReferenceController::class, 'statusKawin']);
+                Route::get('/golongan-darah', [ReferenceController::class, 'golonganDarah']);
+                Route::get('/jenis-jabatan', [ReferenceController::class, 'jenisJabatan']);
+                Route::get('/golongan', [ReferenceController::class, 'golongan']);
+                Route::get('/pangkat', [ReferenceController::class, 'pangkat']);
+                Route::get('/tipe-dokumen', [ReferenceController::class, 'tipeDokumen']);
+                Route::get('/jenis-pegawai', [ReferenceController::class, 'jenisPegawai']);
+                Route::get('/status-kepegawaian', [ReferenceController::class, 'statusKepegawaian']);
+                
+            });
+
+            // ===================
             // MASTER ROLE
             // ===================
             Route::get('roles',         [RoleController::class, 'index']);
@@ -81,7 +100,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('manajemen-admin/{id}',              [ManajemenAdminController::class, 'destroy']);
             Route::post('manajemen-admin/{id}/restore',        [ManajemenAdminController::class, 'restore']);
 
-           
+        
         // =======================
         // ADMIN
         // =======================
@@ -200,4 +219,6 @@ Route::middleware('auth:sanctum')->group(function () {
             });
 
     
+});
+
 });
