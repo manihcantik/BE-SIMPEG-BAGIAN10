@@ -16,7 +16,7 @@ class RiwayatPendidikanController extends Controller
         $user = Auth::user();
 
         if (! $user) abort(401, 'Tidak terotentikasi.');
-        if ((int) $user->role_id !== 4) abort(403, 'Akses ditolak. Hanya pegawai.');
+        if ((int) $user->role_id !== 2) abort(403, 'Akses ditolak. Hanya pegawai.');
         if (! $user->profile_id) abort(403, 'Profil pegawai belum tersedia.');
         if ((int) $user->profile_id !== (int) $profileId) abort(403, 'Hanya boleh akses data sendiri.');
 

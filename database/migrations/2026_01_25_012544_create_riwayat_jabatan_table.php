@@ -17,7 +17,7 @@ return new class extends Migration
             $table->unsignedInteger('unit_kerja_id');
             $table->unsignedInteger('pangkat_id');
 
-            // ===== jabatan detail =====
+            // ===== detail jabatan =====
             $table->string('bidang_studi')->nullable();
             $table->text('keterangan_jabatan')->nullable();
 
@@ -28,21 +28,19 @@ return new class extends Migration
             // ===== tunjangan =====
             $table->decimal('tunjangan_jabatan', 15, 2)->nullable();
 
-            // ===== SK =====
+            // ===== SK jabatan =====
             $table->string('no_sk');
             $table->date('tanggal_sk');
-            $table->date('tmt_jabatan'); // TMT SK / mulai jabatan
+            $table->date('tmt_jabatan'); // TMT jabatan
 
-            // ===== dokumen =====
-            $table->string('dokumen_jabatan')->nullable(); // path file
-
-            // ===== status aktif =====
+            // ===== status =====
             $table->boolean('is_aktif')->default(true);
 
-            // ===== audit =====
+            // ===== audit waktu =====
             $table->timestamps();
             $table->softDeletes();
 
+            // ===== audit user =====
             $table->unsignedInteger('created_by')->nullable();
             $table->unsignedInteger('updated_by')->nullable();
             $table->unsignedInteger('deleted_by')->nullable();

@@ -42,7 +42,7 @@ class AuthController extends Controller
                     'username'   => $profile->nip,
                     'email'      => null, 
                     'password'   => Hash::make($password),
-                    'role_id'    => 4, 
+                    'role_id'    => 2, 
                     'is_active'  => 1,
                     'profile_id' => $profile->id,
                 ]);

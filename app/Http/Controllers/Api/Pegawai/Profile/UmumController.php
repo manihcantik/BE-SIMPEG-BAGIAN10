@@ -23,8 +23,8 @@ class UmumController extends Controller
             abort(401, 'Tidak terotentikasi.');
         }
 
-        // Pastikan role pegawai (misal role_id = 3 adalah pegawai)
-        if ((int) $user->role_id !== 4) {
+        
+        if ((int) $user->role_id !== 2) {
             abort(403, 'Akses ditolak. Hanya pegawai.');
         }
 

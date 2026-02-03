@@ -2,18 +2,8 @@
 
 namespace App\Models;
 
-use App\Models\DesaKelurahan;
-use App\Models\User;
-use App\Models\Pegawai;
-use App\Models\Agama;
-use App\Models\Pendidikan;
-use App\Models\StatusKawin;
-use App\Models\Bank;
-use App\Models\GolonganDarah;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Auth;
-
 
 class Profile extends Model
 {
@@ -41,101 +31,73 @@ class Profile extends Model
         'tmt_pns',
         'bank_id',
         'golongan_darah_id',
+        'user_id',          // 🔑 FK ke users.id
         'created_by',
         'updated_by',
         'deleted_by',
     ];
 
-    protected $casts = [
-        'tanggal_lahir' => 'date',
-        'tmt_cpns'      => 'date',
-        'tmt_pns'       => 'date',
-        'created_at'    => 'datetime',
-        'updated_at'    => 'datetime',
-        'deleted_at'    => 'datetime',
-    ];
+    /* ===================== RELASI UTAMA ===================== */
 
-    /* =====================================================
-     | AUTO AUDIT (created_by, updated_by, deleted_by)
-     ===================================================== */
-    protected static function booted()
-    {
-        static::creating(function ($model) {
-            if (Auth::check()) {
-                $model->created_by = Auth::id();
-            }
-        });
-
-        static::updating(function ($model) {
-            if (Auth::check()) {
-                $model->updated_by = Auth::id();
-            }
-        });
-
-        static::deleting(function ($model) {
-            if (Auth::check()) {
-                $model->deleted_by = Auth::id();
-                $model->save();
-            }
-        });
-    }
-
-    /* =====================================================
-     | RELATIONS
-     ===================================================== */
-
+    /**
+     * Profile dimiliki oleh satu User
+     * profiles.user_id → users.id
+     */
     public function user()
     {
-        return $this->hasOne(User::class, 'profile_id', 'id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
+    /**
+     * Relasi ke tabel pegawai
+     */
     public function pegawai()
     {
-        return $this->hasOne(Pegawai::class, 'profile_id', 'id');
+        return $this->hasOne(Pegawai::class, 'profile_id');
     }
 
-    public function riwayatJabatan()
-    {
-        return $this->hasMany(RiwayatJabatan::class, 'profile_id', 'id');
-    }
-
-    public function riwayatPangkat()
-    {
-        return $this->hasMany(RiwayatPangkat::class, 'profile_id', 'id');
-    }
+    /* ===================== MASTER DATA ===================== */
 
     public function agama()
     {
-        return $this->belongsTo(Agama::class, 'agama_id', 'id');
+        return $this->belongsTo(Agama::class, 'agama_id');
     }
 
     public function pendidikan()
     {
-        return $this->belongsTo(Pendidikan::class, 'pendidikan_id', 'id');
+        return $this->belongsTo(Pendidikan::class, 'pendidikan_id');
     }
 
     public function statusKawin()
     {
-        return $this->belongsTo(StatusKawin::class, 'status_kawin_id', 'id');
-    }
-
-    public function alamat1()
-    {
-        return $this->belongsTo(DesaKelurahan::class, 'alamat_1_id', 'id');
-    }
-
-    public function alamat2()
-    {
-        return $this->belongsTo(DesaKelurahan::class, 'alamat_2_id', 'id');
+        return $this->belongsTo(StatusKawin::class, 'status_kawin_id');
     }
 
     public function bank()
     {
-        return $this->belongsTo(Bank::class, 'bank_id', 'id');
+        return $this->belongsTo(Bank::class, 'bank_id');
     }
 
     public function golonganDarah()
     {
-        return $this->belongsTo(GolonganDarah::class, 'golongan_darah_id', 'id');
+        return $this->belongsTo(GolonganDarah::class, 'golongan_darah_id');
+    }
+
+    /* ===================== ALAMAT ===================== */
+
+    /**
+     * Alamat utama
+     */
+    public function alamat1()
+    {
+        return $this->belongsTo(DesaKelurahan::class, 'alamat_1_id');
+    }
+
+    /**
+     * Alamat domisili
+     */
+    public function alamat2()
+    {
+        return $this->belongsTo(DesaKelurahan::class, 'alamat_2_id');
     }
 }

@@ -12,7 +12,7 @@ return new class extends Migration
             $table->increments('id');
 
             // relasi ke user (login)
-            $table->unsignedInteger('user_id')->unique();
+            $table->unsignedInteger('user_id')->nullable()->unique();
             $table->foreign('user_id')
                   ->references('id')
                   ->on('users')

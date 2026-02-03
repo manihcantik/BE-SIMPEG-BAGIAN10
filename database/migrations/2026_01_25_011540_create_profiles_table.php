@@ -14,7 +14,8 @@ return new class extends Migration
             $table->string('nip')->unique();
 
             // ===== nama & gelar =====
-            $table->string('gelar_depan', 50)->nullable();
+            $table->string('gelar_depan_1', 50)->nullable();
+            $table->string('gelar_depan_2', 50)->nullable();
             $table->string('nama_lengkap');
             $table->string('gelar_belakang', 100)->nullable();
 
