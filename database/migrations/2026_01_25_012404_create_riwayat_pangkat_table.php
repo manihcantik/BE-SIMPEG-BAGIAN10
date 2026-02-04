@@ -29,6 +29,7 @@ return new class extends Migration
             $table->string('no_sk');          // nomor SK
             $table->date('tanggal_sk');       // tanggal SK
             $table->date('tmt_sk');           // mulai SK / pangkat
+            $table->date('tmt_selesai')->nullable();
             $table->string('no_pak')->nullable();     // nomor PAK
             $table->decimal('nilai_pak', 8, 2)->nullable(); // nilai PAK
             $table->string('dokumen_pak')->nullable(); // file SK / PAK

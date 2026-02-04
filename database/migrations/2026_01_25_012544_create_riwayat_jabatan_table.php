@@ -32,6 +32,7 @@ return new class extends Migration
             $table->string('no_sk');
             $table->date('tanggal_sk');
             $table->date('tmt_jabatan'); // TMT jabatan
+            $table->date('tmt_selesai')->nullable();
 
             // ===== status =====
             $table->boolean('is_aktif')->default(true);

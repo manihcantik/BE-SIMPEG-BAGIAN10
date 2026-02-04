@@ -15,6 +15,10 @@ use App\Models\JenisCuti;
 use App\Models\TipeDokumen;
 use App\Models\JenisPegawai;
 use App\Models\StatusKepegawaian;
+use App\Models\Provinsi;
+use App\Models\KabupatenKota;
+use App\Models\Kecamatan;
+use App\Models\DesaKelurahan;
 use Illuminate\Http\JsonResponse;
 
 class ReferenceController extends Controller
@@ -106,4 +110,5 @@ class ReferenceController extends Controller
         $data = StatusKepegawaian::all(['id', 'nama_status']);
         return $this->responseSuccess($data, 'Data status kepegawaian berhasil diambil.');
     }
+
 }

@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\SuperAdmin\ManajemenAkses\RoleController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenAkses\UserController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenAdmin\ManajemenAdminController;
 use App\Http\Controllers\Api\SuperAdmin\Reference\ReferenceController; 
+use App\Http\Controllers\Api\SuperAdmin\StrukturOrganisasi\UnitKerjaController;
+use App\Http\Controllers\Api\SuperAdmin\StrukturJabatan\JabatanController;
 
 
 // admin
@@ -67,6 +69,8 @@ Route::middleware('auth:sanctum')->group(function () {
                 Route::get('/tipe-dokumen', [ReferenceController::class, 'tipeDokumen']);
                 Route::get('/jenis-pegawai', [ReferenceController::class, 'jenisPegawai']);
                 Route::get('/status-kepegawaian', [ReferenceController::class, 'statusKepegawaian']);
+
+                
                 
             });
 
@@ -99,6 +103,25 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put('manajemen-admin/{id}',                 [ManajemenAdminController::class, 'update']);
             Route::delete('manajemen-admin/{id}',              [ManajemenAdminController::class, 'destroy']);
             Route::post('manajemen-admin/{id}/restore',        [ManajemenAdminController::class, 'restore']);
+
+            // ===================
+            // MASTER UNIT KERJA
+            // ===================
+            Route::get('unit-kerja',                 [UnitKerjaController::class, 'index']);
+            Route::post('unit-kerja',                [UnitKerjaController::class, 'store']);
+            Route::get('unit-kerja/{id}',            [UnitKerjaController::class, 'show']);
+            Route::put('unit-kerja/{id}',            [UnitKerjaController::class, 'update']);
+            Route::delete('unit-kerja/{id}',         [UnitKerjaController::class, 'destroy']);
+
+            // ===================
+            // JABATAN
+            // ===================
+            Route::get('jabatan',                 [JabatanController::class, 'index']);
+            Route::post('jabatan',                [JabatanController::class, 'store']);
+            Route::get('jabatan/{id}',            [JabatanController::class, 'show']);
+            Route::put('jabatan/{id}',            [JabatanController::class, 'update']);
+            Route::delete('jabatan/{id}',         [JabatanController::class, 'destroy']);
+
 
         
         // =======================

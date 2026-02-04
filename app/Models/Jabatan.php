@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Jabatan extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, HasFactory;
 
     protected $table = 'jabatan';
 
@@ -25,6 +26,7 @@ class Jabatan extends Model
     ];
 
     protected $casts = [
+        'deleted_at'        => 'datetime', 
         'tunjangan_jabatan' => 'decimal:2',
     ];
 
@@ -38,4 +40,6 @@ class Jabatan extends Model
     {
         return $this->belongsTo(Golongan::class, 'golongan_id');
     }
+
+    
 }

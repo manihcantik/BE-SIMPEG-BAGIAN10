@@ -26,12 +26,14 @@ return new class extends Migration
                   ->restrictOnDelete();
 
             // ===== DATA PENDIDIKAN =====
-            $table->string('nama_institusi', 150); // sekolah / universitas
+            $table->string('nama_institusi', 150);
             $table->string('fakultas', 100)->nullable();
             $table->string('program_studi', 100)->nullable();
 
-            $table->string('nomor_ijazah', 100)->nullable();
+            $table->year('tahun_mulai')->nullable();
             $table->year('tahun_lulus')->nullable();
+
+            $table->string('nomor_ijazah', 100)->nullable();
             $table->string('kota_pendidikan', 100)->nullable();
             $table->string('penandatangan_ijazah', 100)->nullable();
 
