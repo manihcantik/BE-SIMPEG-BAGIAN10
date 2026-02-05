@@ -38,4 +38,9 @@ class UnitKerja extends Model
     {
         return $this->hasMany(Pegawai::class, 'unit_kerja_id', 'id');
     }
+
+    public function tugasTambahan()
+    {
+        return $this->hasMany(TugasTambahan::class, 'unit_kerja_id', 'id');
+    }
 }

@@ -8,12 +8,9 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('tugas_tambahan', function (Blueprint $table) {
-            $table->increments('id'); // INT UNSIGNED AUTO_INCREMENT
-
+            $table->increments('id');
             $table->string('nama_tugas');
-
-            $table->unsignedInteger('profile_id');     
-            $table->unsignedInteger('unit_kerja_id');  
+            $table->integer('unit_kerja_id'); // integer biasa
             $table->text('keterangan')->nullable();
 
             $table->timestamps();
@@ -22,18 +19,6 @@ return new class extends Migration {
             $table->unsignedTinyInteger('created_by')->nullable();
             $table->unsignedTinyInteger('updated_by')->nullable();
             $table->unsignedTinyInteger('deleted_by')->nullable();
-
-            // FK ke profile
-            $table->foreign('profile_id')
-                  ->references('id')
-                  ->on('profiles')
-                  ->onDelete('cascade');
-
-            // FK ke unit kerja
-            $table->foreign('unit_kerja_id')
-                  ->references('id')
-                  ->on('unit_kerja')
-                  ->onDelete('restrict');
         });
     }
 

@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\RiwayatPendidikanPe
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\RiwayatJabatanPegawaiController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\KeluargaController;
 use App\Http\Controllers\Api\SuperAdmin\DashboardController;
+use App\Http\Controllers\Api\SuperAdmin\ManajemenTugasTambahan\TugasTambahanController;
 
 // admin
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\ProfilePegawaiController as AdminProfilePegawaiController;
@@ -173,6 +174,15 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('keluarga/{keluargaId}/dokumen', [KeluargaController::class, 'uploadDokumen']);
             Route::get('keluarga/{keluargaId}/dokumen', [KeluargaController::class, 'listDokumen']);
             Route::delete('keluarga/{keluargaId}/dokumen/{dokumenId}', [KeluargaController::class, 'deleteDokumen']);
+
+            // ===================
+            // TUGAS TAMBAHAN
+            // ===================
+            Route::get('tugas-tambahan', [TugasTambahanController::class, 'index']);
+            Route::post('tugas-tambahan', [TugasTambahanController::class, 'store']);
+            Route::get('tugas-tambahan/{id}', [TugasTambahanController::class, 'show']);
+            Route::put('tugas-tambahan/{id}', [TugasTambahanController::class, 'update']);
+            Route::delete('tugas-tambahan/{id}', [TugasTambahanController::class, 'destroy']);
             
     });
 
