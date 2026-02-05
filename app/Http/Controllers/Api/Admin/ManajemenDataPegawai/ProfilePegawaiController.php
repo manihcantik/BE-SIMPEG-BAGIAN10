@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Admin\ManajemenProfilePegawai;
+namespace App\Http\Controllers\Api\Admin\ManajemenDataPegawai;
 
 use App\Http\Controllers\Controller;
 use App\Models\Profile;

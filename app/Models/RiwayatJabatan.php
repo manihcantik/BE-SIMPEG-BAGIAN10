@@ -25,45 +25,71 @@ class RiwayatJabatan extends Model
         'no_sk',
         'tanggal_sk',
         'tmt_jabatan',
+        'tmt_selesai',
         'is_aktif',
         'created_by',
         'updated_by',
-        'deleted_by'
+        'deleted_by',
     ];
 
-    protected $dates = ['deleted_at'];
-
-    // Casts untuk field tertentu
     protected $casts = [
         'is_diperbantukan' => 'boolean',
-        'is_aktif' => 'boolean',
-        'tanggal_sk' => 'date',
-        'tmt_jabatan' => 'date',
+        'is_aktif'         => 'boolean',
+        'tanggal_sk'       => 'date',
+        'tmt_jabatan'      => 'date',
+        'tmt_selesai'      => 'date',
+        'tunjangan_jabatan'=> 'decimal:2',
     ];
 
-    // Relasi
+    /*
+    |--------------------------------------------------------------------------
+    | RELATIONS
+    |--------------------------------------------------------------------------
+    */
+
     public function profile()
     {
-        return $this->belongsTo(Profile::class, 'profile_id');
+        return $this->belongsTo(Profile::class);
     }
 
     public function jabatan()
     {
-        return $this->belongsTo(Jabatan::class, 'jabatan_id');
+        return $this->belongsTo(Jabatan::class);
     }
 
     public function unitKerja()
     {
-        return $this->belongsTo(UnitKerja::class, 'unit_kerja_id');
+        return $this->belongsTo(UnitKerja::class);
     }
 
     public function pangkat()
     {
-        return $this->belongsTo(Pangkat::class, 'pangkat_id');
+        return $this->belongsTo(Pangkat::class);
     }
 
     public function dokumenJabatan()
     {
-        return $this->hasMany(DokumenJabatan::class, 'riwayat_jabatan_id');
+        return $this->hasMany(DokumenJabatan::class);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | AUDIT USER
+    |--------------------------------------------------------------------------
+    */
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updatedBy()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function deletedBy()
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
     }
 }

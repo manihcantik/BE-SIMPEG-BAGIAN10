@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Pegawai;
 
 class UnitKerja extends Model
 {
@@ -20,15 +21,21 @@ class UnitKerja extends Model
         'deleted_by',
     ];
 
-    // Relasi: anak → induk
+    // induk
     public function parent()
     {
-        return $this->belongsTo(UnitKerja::class, 'parent_id');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
-    // Relasi: induk → anak
+    // anak
     public function children()
     {
-        return $this->hasMany(UnitKerja::class, 'parent_id');
+        return $this->hasMany(self::class, 'parent_id');
+    }
+
+    // relasi ke pegawai
+    public function pegawai()
+    {
+        return $this->hasMany(Pegawai::class, 'unit_kerja_id', 'id');
     }
 }

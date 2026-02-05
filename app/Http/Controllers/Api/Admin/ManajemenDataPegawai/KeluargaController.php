@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api\Admin\ManajemenKeluarga;
+namespace App\Http\Controllers\Api\Admin\ManajemenDataPegawai;
 
 use App\Http\Controllers\Controller;
 use App\Models\Keluarga;
@@ -14,10 +14,7 @@ use Illuminate\Support\Facades\Log;
 
 class KeluargaController extends Controller
 {
-    /**
-     * GET /api/admin/keluarga
-     * Menampilkan daftar keluarga (opsional filter profile_id)
-     */
+
     public function index(Request $request)
     {
         $profileId = $request->query('profile_id');
@@ -59,9 +56,7 @@ class KeluargaController extends Controller
         ], 200);
     }
 
-    /**
-     * GET /api/admin/keluarga/{id}
-     */
+
     public function show($id)
     {
         $keluarga = Keluarga::with(['profile:id,nama_lengkap'])->find($id);
@@ -79,9 +74,7 @@ class KeluargaController extends Controller
         ], 200);
     }
 
-    /**
-     * POST /api/admin/keluarga
-     */
+
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -179,9 +172,6 @@ class KeluargaController extends Controller
         }
     }
 
-    /**
-     * PUT /api/admin/keluarga/{id}
-     */
     public function update(Request $request, $id)
     {
         $keluarga = Keluarga::find($id);
@@ -246,7 +236,7 @@ class KeluargaController extends Controller
                 ]
             ], 409);
         }
-        // ==========================================
+
 
         try {
             $keluarga->update([
@@ -284,9 +274,7 @@ class KeluargaController extends Controller
         }
     }
 
-    /**
-     * DELETE /api/admin/keluarga/{id}
-     */
+
     public function destroy($id)
     {
         $keluarga = Keluarga::find($id);
@@ -320,9 +308,6 @@ class KeluargaController extends Controller
         }
     }
 
-    /**
-     * GET /api/admin/keluarga/profile/{profile_id}
-     */
     public function getByProfile($profileId)
     {
         if (!Profile::find($profileId)) {
@@ -360,9 +345,6 @@ class KeluargaController extends Controller
         ], 200);
     }
 
-    /**
-     * GET /api/admin/keluarga/profile/{profile_id}/statistics
-     */
     public function getStatistics($profileId)
     {
         if (!Profile::find($profileId)) {
@@ -400,10 +382,6 @@ class KeluargaController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    /**
-     * POST /api/admin/keluarga/{keluargaId}/dokumen
-     * Upload dokumen untuk anggota keluarga tertentu
-     */
     public function uploadDokumen(Request $request, $keluargaId)
     {
         try {
@@ -468,10 +446,7 @@ class KeluargaController extends Controller
         }
     }
 
-    /**
-     * GET /api/admin/keluarga/{keluargaId}/dokumen
-     * Menampilkan daftar dokumen untuk anggota keluarga tertentu
-     */
+
     public function listDokumen($keluargaId)
     {
         $keluarga = Keluarga::find($keluargaId);
@@ -508,10 +483,7 @@ class KeluargaController extends Controller
         ], 200);
     }
 
-    /**
-     * DELETE /api/admin/keluarga/{keluargaId}/dokumen/{dokumenId}
-     * Menghapus dokumen (soft delete)
-     */
+
     public function deleteDokumen($keluargaId, $dokumenId)
     {
         $dokumen = DokumenKeluarga::where('keluarga_id', $keluargaId)
@@ -551,10 +523,7 @@ class KeluargaController extends Controller
         }
     }
 
-    /**
-     * GET /api/admin/keluarga/dokumen/{dokumenId}/download
-     * Mengunduh file dokumen keluarga
-     */
+
     public function downloadDokumen($dokumenId)
     {
         $dokumen = DokumenKeluarga::withTrashed()
