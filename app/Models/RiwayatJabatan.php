@@ -72,6 +72,11 @@ class RiwayatJabatan extends Model
         return $this->hasMany(DokumenJabatan::class);
     }
 
+    public function riwayatTugasTambahan()
+    {
+        return $this->hasMany(RiwayatTugasTambahan::class);
+    }
+
     /*
     |--------------------------------------------------------------------------
     | AUDIT USER

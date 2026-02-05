@@ -11,18 +11,9 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Gate;
 
 class RiwayatJabatanPegawaiController extends Controller
 {
-    /**
-     * Middleware untuk authorization
-     */
-    public function __construct()
-    {
-        $this->middleware('auth:sanctum');
-    }
-
     // =================== HELPER METHODS ===================
 
     /**
@@ -40,7 +31,7 @@ class RiwayatJabatanPegawaiController extends Controller
 
         // Cek overlap periode
         $overlap = $query->where(function($q) use ($tmtJabatan, $tmtSelesai) {
-            // Kasus 1: TMT baru di antara periode existing (belum ada tmt_selesai atau tmt_selesai >= tmt_jabatan baru)
+            // Kasus 1: TMT baru di antara periode existing
             $q->where(function($q2) use ($tmtJabatan) {
                 $q2->where('tmt_jabatan', '<=', $tmtJabatan)
                    ->where(function($q3) use ($tmtJabatan) {
@@ -78,14 +69,6 @@ class RiwayatJabatanPegawaiController extends Controller
     public function index(Request $request)
     {
         try {
-            // Authorization check
-            if (!Gate::allows('manage-riwayat-jabatan')) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Anda tidak memiliki akses untuk melihat data ini.'
-                ], 403);
-            }
-
             // Default query: hanya yang belum dihapus
             $query = RiwayatJabatan::with([
                 'profile',
@@ -175,14 +158,6 @@ class RiwayatJabatanPegawaiController extends Controller
     public function show($id)
     {
         try {
-            // Authorization check
-            if (!Gate::allows('manage-riwayat-jabatan')) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Anda tidak memiliki akses untuk melihat data ini.'
-                ], 403);
-            }
-
             $riwayatJabatan = RiwayatJabatan::with([
                 'profile',
                 'jabatan',
@@ -224,14 +199,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function store(Request $request)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk menambah data.'
-            ], 403);
-        }
-
         $validator = Validator::make($request->all(), [
             'profile_id' => 'required|exists:profiles,id',
             'jabatan_id' => 'required|exists:jabatan,id',
@@ -365,14 +332,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk mengubah data.'
-            ], 403);
-        }
-
         $riwayatJabatan = RiwayatJabatan::find($id);
         if (!$riwayatJabatan) {
             return response()->json([
@@ -524,14 +483,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function destroy($id)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk menghapus data.'
-            ], 403);
-        }
-
         $riwayatJabatan = RiwayatJabatan::withTrashed()->find($id);
         if (!$riwayatJabatan) {
             return response()->json([
@@ -601,14 +552,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function uploadDokumen(Request $request, $id)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk upload dokumen.'
-            ], 403);
-        }
-
         $riwayatJabatan = RiwayatJabatan::find($id);
         if (!$riwayatJabatan) {
             return response()->json([
@@ -679,14 +622,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function listDokumen($id)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk melihat dokumen.'
-            ], 403);
-        }
-
         $riwayatJabatan = RiwayatJabatan::find($id);
         if (!$riwayatJabatan) {
             return response()->json([
@@ -725,14 +660,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function deleteDokumen($id, $dokumenId)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk menghapus dokumen.'
-            ], 403);
-        }
-
         $dokumen = DokumenJabatan::find($dokumenId);
         
         // Validasi dokumen ada
@@ -810,14 +737,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function activate($id)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk mengaktifkan jabatan.'
-            ], 403);
-        }
-
         $riwayatJabatan = RiwayatJabatan::find($id);
         if (!$riwayatJabatan) {
             return response()->json([
@@ -889,14 +808,6 @@ class RiwayatJabatanPegawaiController extends Controller
      */
     public function deactivate($id)
     {
-        // Authorization check
-        if (!Gate::allows('manage-riwayat-jabatan')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Anda tidak memiliki akses untuk menonaktifkan jabatan.'
-            ], 403);
-        }
-
         $riwayatJabatan = RiwayatJabatan::find($id);
         if (!$riwayatJabatan) {
             return response()->json([
