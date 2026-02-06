@@ -31,6 +31,7 @@ class ReferenceSeeder extends Seeder
             StatusKepegawaianSeeder::class,
             UnitKerjaSeeder::class,
             JabatanSeeder::class,
+
         ]);
 
         $this->command->info('');

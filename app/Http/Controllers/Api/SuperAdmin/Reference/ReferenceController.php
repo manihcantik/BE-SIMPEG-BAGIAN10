@@ -24,7 +24,7 @@ use Illuminate\Http\JsonResponse;
 class ReferenceController extends Controller
 {
     /**
-     * Response helper sederhana
+     * Response helper
      */
     private function responseSuccess($data, $message): JsonResponse
     {
@@ -89,9 +89,17 @@ class ReferenceController extends Controller
 
     public function jenisCuti(): JsonResponse
     {
-        $data = JenisCuti::all(['id', 'kode', 'nama_jenis']);
-        return $this->responseSuccess($data, 'Data jenis cuti berhasil diambil.');
-    }
+        $data = JenisCuti::query()->get([
+            'id',
+            'kode',
+            'nama_cuti',
+            'maks_hari_per_tahun',
+            'keterangan'
+        ]);
+
+    return $this->responseSuccess($data, 'Data jenis cuti berhasil diambil.');
+}
+
 
     public function tipeDokumen(): JsonResponse
     {
@@ -110,5 +118,4 @@ class ReferenceController extends Controller
         $data = StatusKepegawaian::all(['id', 'nama_status']);
         return $this->responseSuccess($data, 'Data status kepegawaian berhasil diambil.');
     }
-
 }

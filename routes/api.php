@@ -16,12 +16,14 @@ use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\KeluargaController;
 use App\Http\Controllers\Api\SuperAdmin\DashboardController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenTugasTambahan\TugasTambahanController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\RiwayatTugasTambahanController;
+use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\RiwayatDiklatController;
 
 // admin
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\ProfilePegawaiController as AdminProfilePegawaiController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\RiwayatPendidikanPegawaiController as AdminRiwayatPendidikanPegawaiController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\RiwayatJabatanPegawaiController as AdminRiwayatJabatanPegawaiController;
 use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\KeluargaController as AdminKeluargaController;
+use App\Http\Controllers\Api\SuperAdmin\ManajemenDataPegawai\RiwayatTugasTambahanController as AdminRiwayatTugasTambahanController;
 
 // pegawai
 use App\Http\Controllers\Api\Pegawai\Profile\UmumController;
@@ -80,6 +82,7 @@ Route::middleware('auth:sanctum')->group(function () {
                 Route::get('/tipe-dokumen', [ReferenceController::class, 'tipeDokumen']);
                 Route::get('/jenis-pegawai', [ReferenceController::class, 'jenisPegawai']);
                 Route::get('/status-kepegawaian', [ReferenceController::class, 'statusKepegawaian']);
+                Route::get('/jenis-cuti', [ReferenceController::class, 'jenisCuti']);
             });
 
             // ===================
@@ -195,7 +198,18 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('riwayat-tugas-tambahan/{id}', [RiwayatTugasTambahanController::class, 'destroy']);
             Route::get('riwayat-tugas-tambahan/riwayat-jabatan/{riwayatJabatanId}', [RiwayatTugasTambahanController::class, 'byRiwayatJabatan']);
             Route::get('riwayat-tugas-tambahan/tugas-tambahan/{tugasTambahanId}', [RiwayatTugasTambahanController::class, 'byTugasTambahan']);
-            
+
+            // ===================
+            // RIWAYAT DIKLAT
+            // ===================
+            Route::get('riwayat-diklat', [RiwayatDiklatController::class, 'index']);
+            Route::post('riwayat-diklat', [RiwayatDiklatController::class, 'store']);
+            Route::get('riwayat-diklat/{id}', [RiwayatDiklatController::class, 'show']);
+            Route::put('riwayat-diklat/{id}', [RiwayatDiklatController::class, 'update']);
+            Route::delete('riwayat-diklat/{id}', [RiwayatDiklatController::class, 'destroy']);
+            Route::get('riwayat-diklat/profile/{profileId}', [RiwayatDiklatController::class, 'byProfile']);
+            Route::get('riwayat-diklat/penyelenggara/{penyelenggara}', [RiwayatDiklatController::class, 'byPenyelenggara']);
+                        
             
     });
 
@@ -260,6 +274,18 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('keluarga/{keluargaId}/dokumen', [AdminKeluargaController::class, 'uploadDokumen']);
             Route::get('keluarga/{keluargaId}/dokumen', [AdminKeluargaController::class, 'listDokumen']);
             Route::delete('keluarga/{keluargaId}/dokumen/{dokumenId}', [AdminKeluargaController::class, 'deleteDokumen']);
+
+            // ===================
+            // RIWAYAT TUGAS TAMBAHAN
+            // ===================
+            Route::get('riwayat-tugas-tambahan', [AdminRiwayatTugasTambahanController::class, 'index']);
+            Route::post('riwayat-tugas-tambahan', [AdminRiwayatTugasTambahanController::class, 'store']);
+            Route::get('riwayat-tugas-tambahan/{id}', [AdminRiwayatTugasTambahanController::class, 'show']);
+            Route::put('riwayat-tugas-tambahan/{id}', [AdminRiwayatTugasTambahanController::class, 'update']);
+            Route::delete('riwayat-tugas-tambahan/{id}', [AdminRiwayatTugasTambahanController::class, 'destroy']);
+            Route::get('riwayat-tugas-tambahan/riwayat-jabatan/{riwayatJabatanId}', [AdminRiwayatTugasTambahanController::class, 'byRiwayatJabatan']);
+            Route::get('riwayat-tugas-tambahan/tugas-tambahan/{tugasTambahanId}', [AdminRiwayatTugasTambahanController::class, 'byTugasTambahan']);
+
             
 
             
